@@ -4,10 +4,9 @@ public class Produk {
     final String kategori;
     final String supplier;
     final int stok;
-    final int batasRestock; // stok <= batas ini, produk perlu dipesan lagi.
+    final int batasRestock;
 
-    Produk(String id, String kategori, String supplier,
-            int stok, int batasRestock) {
+    Produk(String id, String nama, String kategori, String supplier, int stok, int batasRestock) {
         this.id = id;
         this.nama = nama;
         this.kategori = kategori;
@@ -19,5 +18,4 @@ public class Produk {
     boolean perluRestock() {
         return stok <= batasRestock;
     }
-
 }

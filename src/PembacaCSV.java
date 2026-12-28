@@ -4,7 +4,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Membaca berkas CSV dataset menjadi array Produk. */
 public class PembacaCSV {
 
     static Produk[] baca(String lokasi) throws IOException {
@@ -13,7 +12,7 @@ public class PembacaCSV {
 
         int id = cariKolom(judul, "Product_ID");
         int nama = cariKolom(judul, "Product_Name");
-        int kategori = cariKolom(judul, "Catagory", "Category"); // dataset asli menulis "Catagory"
+        int kategori = cariKolom(judul, "Catagory", "Category");
         int supplier = cariKolom(judul, "Supplier_Name");
         int stok = cariKolom(judul, "Stock_Quantity");
         int batas = cariKolom(judul, "Reorder_Level");
@@ -25,13 +24,12 @@ public class PembacaCSV {
             }
             List<String> k = pecah(baris.get(b));
             String namaKategori = k.get(kategori).isEmpty() ? "(kosong)" : k.get(kategori);
-            hasil.add(new Produk(k.get(id), k.get(nama), namaKategori, k.get(supplier),
-                    Integer.parseInt(k.get(stok)), Integer.parseInt(k.get(batas))));
+            hasil.add(new Produk(k.get(id), k.get(nama), namaKategori, k.get(supplier), Integer.parseInt(k.get(stok)),
+                    Integer.parseInt(k.get(batas))));
         }
         return hasil.toArray(new Produk[0]);
     }
 
-    /** Memecah satu baris CSV. Koma di dalam tanda kutip tidak dianggap pemisah. */
     private static List<String> pecah(String baris) {
         List<String> kolom = new ArrayList<>();
         StringBuilder isi = new StringBuilder();
